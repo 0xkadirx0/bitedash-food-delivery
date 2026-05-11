@@ -1,0 +1,19 @@
+{
+  "name": "bitedash-food-delivery",
+  "version": "1.0.0",
+  "description": "A responsive online food delivery web app with restaurant browsing, cart management, checkout validation, promo codes, and order tracking.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/store.test.js"
+  },
+  "keywords": [
+    "food-delivery",
+    "restaurant",
+    "checkout",
+    "cart",
+    "web-app"
+  ],
+  "author": "Abdul",
+  "license": "MIT"
+}

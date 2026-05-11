@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiteDash Food Delivery</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#home" aria-label="BiteDash home">
+        <span class="brand-mark">B</span>
+        <span>BiteDash</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#restaurants">Restaurants</a>
+        <a href="#cart">Cart</a>
+        <a href="#track">Track</a>
+      </nav>
+      <button class="cart-pill" type="button" id="cart-shortcut" aria-label="Open cart">
+        Cart <span id="cart-count">0</span>
+      </button>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Online food delivery</p>
+          <h1 id="hero-title">Restaurant food delivered fast, tracked clearly.</h1>
+          <p>
+            Browse local restaurants, filter by cuisine, build an order, apply a promo code,
+            and track delivery status from one responsive web app.
+          </p>
+          <form class="address-bar" aria-label="Delivery address search">
+            <span>Deliver to</span>
+            <input type="text" value="Campus Dorm Building A" aria-label="Delivery location">
+            <button type="button">Update</button>
+          </form>
+          <div class="hero-actions">
+            <a class="button" href="#restaurants">Start Order</a>
+            <a class="button secondary" href="#track">Track Order</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Featured order">
+          <div class="phone-preview">
+            <div class="phone-top"></div>
+            <div class="map-card">
+              <span class="route-dot start"></span>
+              <span class="route-line"></span>
+              <span class="route-dot end"></span>
+            </div>
+            <div class="driver-row">
+              <span class="avatar">MK</span>
+              <div>
+                <strong>Courier assigned</strong>
+                <p>Arriving in 18 min</p>
+              </div>
+            </div>
+            <div class="mini-order">
+              <strong>Urban Grill</strong>
+              <span>2 items · $30.32</span>
+            </div>
+          </div>
+          <div class="delivery-card">
+            <strong>Live ETA</strong>
+            <span>18 min</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Service statistics">
+        <div><strong>24</strong><span>partner restaurants</span></div>
+        <div><strong>4.7</strong><span>average rating</span></div>
+        <div><strong>28 min</strong><span>average delivery</span></div>
+        <div><strong>98%</strong><span>successful orders</span></div>
+      </section>
+
+      <section class="controls" aria-label="Search and filters">
+        <label>
+          Search meals
+          <input id="search" type="search" placeholder="Burger, sushi, salad...">
+        </label>
+        <label>
+          Cuisine
+          <select id="cuisine-filter">
+            <option value="all">All cuisines</option>
+          </select>
+        </label>
+        <label>
+          Sort
+          <select id="sort-filter">
+            <option value="recommended">Recommended</option>
+            <option value="rating">Highest rating</option>
+            <option value="delivery">Fastest delivery</option>
+            <option value="price">Lowest delivery fee</option>
+          </select>
+        </label>
+      </section>
+
+      <section id="restaurants" class="restaurant-section" aria-labelledby="restaurants-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Choose restaurant</p>
+            <h2 id="restaurants-title">Restaurants Near You</h2>
+          </div>
+          <p id="result-count"></p>
+        </div>
+        <div id="restaurant-grid" class="restaurant-grid"></div>
+      </section>
+
+      <section class="order-layout">
+        <section class="menu-panel" aria-labelledby="menu-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Menu</p>
+              <h2 id="menu-title">Select a restaurant</h2>
+            </div>
+            <span id="restaurant-meta"></span>
+          </div>
+          <div id="menu-grid" class="menu-grid"></div>
+        </section>
+
+        <aside id="cart" class="cart-panel" aria-labelledby="cart-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Checkout</p>
+              <h2 id="cart-title">Your Cart</h2>
+            </div>
+            <button class="icon-button" id="clear-cart" type="button" aria-label="Clear cart">×</button>
+          </div>
+          <div id="cart-items" class="cart-items"></div>
+          <label>
+            Promo code
+            <div class="promo-row">
+              <input id="promo-code" type="text" placeholder="SAVE10">
+              <button id="apply-promo" type="button">Apply</button>
+            </div>
+          </label>
+          <div class="totals" id="totals"></div>
+          <form id="checkout-form" class="checkout-form">
+            <label>
+              Full name
+              <input id="customer-name" required minlength="2" autocomplete="name">
+            </label>
+            <label>
+              Phone
+              <input id="customer-phone" required inputmode="tel" placeholder="5551234567">
+            </label>
+            <label>
+              Delivery address
+              <textarea id="customer-address" required minlength="8"></textarea>
+            </label>
+            <label>
+              Payment method
+              <select id="payment-method">
+                <option value="cash">Cash on delivery</option>
+                <option value="card">Card at door</option>
+              </select>
+            </label>
+            <button type="submit">Place Order</button>
+            <p class="form-message" id="form-message" role="alert"></p>
+          </form>
+        </aside>
+      </section>
+
+      <section id="track" class="tracking-section" aria-labelledby="track-title">
+        <div>
+          <p class="eyebrow">Live order</p>
+          <h2 id="track-title">Delivery Tracking</h2>
+          <p id="tracking-summary">Place an order to generate a tracking timeline.</p>
+        </div>
+        <ol id="tracking-steps" class="tracking-steps">
+          <li>Order received</li>
+          <li>Restaurant preparing</li>
+          <li>Courier on the way</li>
+          <li>Delivered</li>
+        </ol>
+      </section>
+
+      <section class="team-section" aria-labelledby="team-title">
+        <div>
+          <p class="eyebrow">Project team</p>
+          <h2 id="team-title">Created By</h2>
+        </div>
+        <div class="team-grid">
+          <article><strong>AbdulKader Barakat</strong><span>229913331</span></article>
+          <article><strong>Sami Atalay Serbet</strong><span>2309111039</span></article>
+          <article><strong>Fadel Sarraj</strong><span>220911541</span></article>
+          <article><strong>Abdulilah Al Rifai</strong><span>2309116154</span></article>
+          <article><strong>Ahmet Masri</strong><span>2309116264</span></article>
+        </div>
+      </section>
+    </main>
+
+    <script src="src/store.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
